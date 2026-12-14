@@ -2,15 +2,16 @@
 
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { Menu, X } from "lucide-react";
-import { Logo } from "@/components/ui/Logo";
+import { ArrowUpRight, Menu, X } from "lucide-react";
+import { Wordmark } from "@/components/ui/Wordmark";
 import { Button } from "@/components/ui/Button";
 
 const links = [
+  { href: "#about", label: "About" },
+  { href: "#how-it-works", label: "How It Works" },
   { href: "#services", label: "Services" },
-  { href: "#solutions", label: "Solutions" },
-  { href: "#process", label: "Process" },
-  { href: "#results", label: "Results" },
+  { href: "#integrations", label: "Integrations" },
+  { href: "#demo", label: "Workflow Lab" },
   { href: "#faq", label: "FAQ" },
 ];
 
@@ -52,24 +53,21 @@ export function Nav() {
 
   return (
     <motion.header
-      initial={{ y: -24, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1], delay: 0.1 }}
-      className="container-x fixed inset-x-0 top-0 z-50 pt-3 sm:pt-4"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+      className={`fixed inset-x-0 top-0 z-50 border-b transition-[background-color,border-color,backdrop-filter] duration-500 ${
+        scrolled || open
+          ? "border-white/15 bg-[rgba(5,5,5,0.82)] backdrop-blur-xl"
+          : "border-white/20 bg-transparent"
+      }`}
     >
-      <nav
-        aria-label="Primary"
-        className={`flex items-center justify-between rounded-full border py-2 pl-5 pr-2 backdrop-blur-xl transition-[background-color,border-color,box-shadow] duration-500 ${
-          scrolled
-            ? "border-white/12 bg-[rgba(12,12,20,0.78)] shadow-[0_20px_50px_-20px_rgba(0,0,0,0.8)]"
-            : "border-white/8 bg-[rgba(12,12,20,0.38)]"
-        }`}
-      >
-        <a href="#top" aria-label="NEXORA AI — back to top" className="shrink-0 rounded-md">
-          <Logo priority className="w-[132px] sm:w-[150px]" sizes="(max-width: 639px) 160px, 180px" />
+      <nav aria-label="Primary" className="container-x flex h-20 items-center justify-between gap-6">
+        <a href="#top" aria-label="NEXORA AI — back to top" className="shrink-0 rounded-md text-[1.35rem]">
+          <Wordmark />
         </a>
 
-        <ul className="hidden items-center gap-1 lg:flex">
+        <ul className="hidden items-center gap-1 xl:flex">
           {links.map((l) => {
             const isActive = active === l.href;
             return (
@@ -77,18 +75,17 @@ export function Nav() {
                 <a
                   href={l.href}
                   aria-current={isActive ? "true" : undefined}
-                  className={`relative rounded-full px-4 py-2 text-sm transition-colors duration-200 ${
-                    isActive ? "text-ink" : "text-muted hover:text-ink"
+                  className={`group relative px-3 py-2 text-[0.9rem] transition-colors duration-200 ${
+                    isActive ? "text-ink" : "text-ink/70 hover:text-ink"
                   }`}
                 >
-                  {isActive && (
-                    <motion.span
-                      layoutId="nav-active"
-                      className="absolute inset-0 -z-10 rounded-full bg-white/[0.07]"
-                      transition={{ type: "spring", stiffness: 400, damping: 36 }}
-                    />
-                  )}
                   {l.label}
+                  <span
+                    aria-hidden
+                    className={`absolute inset-x-4 -bottom-px h-px origin-left bg-violet transition-transform duration-300 ease-out ${
+                      isActive ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
+                    }`}
+                  />
                 </a>
               </li>
             );
@@ -96,18 +93,20 @@ export function Nav() {
         </ul>
 
         <div className="flex items-center gap-2">
-          <span className="hidden sm:block">
-            <Button href="#contact" size="sm">
-              Book a Strategy Call
-            </Button>
-          </span>
+          <a
+            href="#contact"
+            className="group hidden min-h-11 items-center gap-2 rounded-xl border border-violet/70 px-5 text-[0.95rem] text-ink transition-colors duration-200 hover:bg-violet hover:text-white sm:inline-flex"
+          >
+            Get Started
+            <ArrowUpRight className="size-4 text-violet transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white" aria-hidden />
+          </a>
           <button
             type="button"
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? "Close menu" : "Open menu"}
             onClick={() => setOpen((v) => !v)}
-            className="grid size-11 place-items-center rounded-full border border-line-strong text-ink transition-colors hover:bg-white/10 lg:hidden"
+            className="grid size-11 place-items-center rounded-xl border border-line-strong text-ink transition-colors hover:bg-white/10 xl:hidden"
           >
             {open ? <X className="size-5" /> : <Menu className="size-5" />}
           </button>
@@ -118,28 +117,29 @@ export function Nav() {
         {open && (
           <motion.div
             id="mobile-menu"
-            initial={{ opacity: 0, y: -8, scale: 0.98 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -8, scale: 0.98 }}
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-            className="glass mt-2 rounded-3xl bg-[rgba(12,12,20,0.92)] p-3 lg:hidden"
+            className="container-x pb-5 xl:hidden"
           >
-            <ul className="flex flex-col">
+            <ul className="flex flex-col border-t border-line">
               {links.map((l) => (
-                <li key={l.href}>
+                <li key={l.href} className="border-b border-line">
                   <a
                     href={l.href}
                     onClick={() => setOpen(false)}
-                    className="flex min-h-12 items-center justify-between rounded-2xl px-4 text-lg text-ink transition-colors hover:bg-white/5"
+                    className="flex min-h-14 items-center justify-between text-xl text-ink"
                   >
                     {l.label}
+                    <ArrowUpRight className="size-5 text-violet" aria-hidden />
                   </a>
                 </li>
               ))}
             </ul>
-            <div className="p-2 pt-3">
-              <Button href="#contact" className="w-full justify-between" size="lg">
-                Book a Strategy Call
+            <div className="pt-5">
+              <Button href="#contact" className="w-full justify-between" size="lg" onClick={undefined}>
+                Get Started
               </Button>
             </div>
           </motion.div>

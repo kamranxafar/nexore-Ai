@@ -1,81 +1,52 @@
-import type { ReactNode } from "react";
-import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
-import { SpotlightCard } from "@/components/ui/SpotlightCard";
-import { AgentVisual, ChatVisual, CrmVisual, IntegrationVisual, VoiceVisual, WorkflowVisual } from "./ServiceVisuals";
+import { Tag } from "@/components/ui/Tag";
+import { AutomationArt, AgentsArt, RevenueArt, IntegrationArt } from "./BentoArt";
 
-type Card = {
-  n: string;
-  title: string;
-  body: string;
-  span: string;
-  visual: ReactNode;
-  visualClass?: string;
-  glow: string;
-  tag: string;
-  framed?: boolean;
-};
-
-const cards: Card[] = [
+/**
+ * Asymmetric 12-column bento. Row 1 is taller than row 2; spans alternate 7/5 then 5/7.
+ * Tablet is a balanced two-column grid, mobile stacks.
+ */
+const services = [
   {
-    n: "01",
-    tag: "Autonomous",
-    glow: "rgba(168,85,247,0.22)",
-    title: "AI Agents",
-    body: "Agents that read, decide and act across your tools, and pause for a human when the stakes call for it.",
-    span: "md:col-span-2 lg:col-span-7 lg:row-span-2",
-    visual: <AgentVisual />,
-    visualClass: "mt-auto",
+    id: "automation",
+    t: "AI Automation",
+    d: "Automate repetitive tasks, streamline workflows and improve operational efficiency.",
+    tags: ["Workflow Automation", "Process Optimization", "Smart Routing"],
+    Art: AutomationArt,
+    span: "lg:col-span-7",
+    h: "lg:min-h-[43rem]",
+    artH: "min-h-64 sm:min-h-72 lg:min-h-0",
+    featured: true,
   },
   {
-    n: "02",
-    tag: "Logic",
-    framed: true,
-    glow: "rgba(34,211,238,0.14)",
-    title: "Workflow Automation",
-    body: "Rules and AI working together: clear triggers, branching logic and handoffs you can actually read.",
+    id: "agents",
+    t: "Custom AI Agents",
+    d: "Build intelligent AI agents tailored to your business workflows, customer needs and internal operations.",
+    tags: ["AI Assistants", "Lead Qualification", "Task Execution"],
+    Art: AgentsArt,
     span: "lg:col-span-5",
-    visual: <WorkflowVisual />,
+    h: "lg:min-h-[43rem]",
+    artH: "min-h-64 sm:min-h-72 lg:min-h-0",
   },
   {
-    n: "03",
-    tag: "Conversational",
-    framed: true,
-    glow: "rgba(168,85,247,0.16)",
-    title: "AI Chatbots",
-    body: "On-brand assistants for your site and inbox that answer, qualify and book, then hand off cleanly.",
+    id: "sales",
+    t: "Sales & Revenue Automation",
+    d: "Connect lead capture, follow-ups and CRM workflows to support faster responses and more consistent sales operations.",
+    tags: ["CRM Automation", "Lead Management", "Follow-Up Workflows"],
+    Art: RevenueArt,
     span: "lg:col-span-5",
-    visual: <ChatVisual />,
+    h: "lg:min-h-[38rem]",
+    artH: "min-h-64 sm:min-h-72 lg:min-h-0",
   },
   {
-    n: "04",
-    tag: "Pipeline",
-    framed: true,
-    glow: "rgba(34,211,238,0.12)",
-    title: "CRM Automation",
-    body: "Records created, enriched and moved through the pipeline without anyone re-typing a field.",
-    span: "lg:col-span-5",
-    visual: <CrmVisual />,
-  },
-  {
-    n: "05",
-    tag: "Voice",
-    framed: true,
-    glow: "rgba(168,85,247,0.2)",
-    title: "AI Voice Assistants",
-    body: "Natural phone agents that handle the routine call and route the rest.",
-    span: "lg:col-span-3",
-    visual: <VoiceVisual />,
-  },
-  {
-    n: "06",
-    tag: "Connectivity",
-    framed: true,
-    glow: "rgba(34,211,238,0.14)",
-    title: "Custom AI Integrations",
-    body: "Your tools, finally speaking to each other, through APIs and webhooks.",
-    span: "md:col-span-2 lg:col-span-4",
-    visual: <IntegrationVisual />,
+    id: "integration",
+    t: "AI Integration",
+    d: "Connect AI capabilities with the tools and platforms your business already uses.",
+    tags: ["API Integrations", "Connected Tools", "Workflow Systems"],
+    Art: IntegrationArt,
+    span: "lg:col-span-7",
+    h: "lg:min-h-[38rem]",
+    artH: "min-h-64 sm:min-h-72 lg:min-h-0",
   },
 ];
 
@@ -83,49 +54,52 @@ export function Services() {
   return (
     <section id="services" className="section-y relative">
       <div className="container-x">
-        <SectionHeading
-          index="02"
-          label="Services"
-          title={
-            <>
-              Intelligence built into <span className="text-muted">every workflow.</span>
-            </>
-          }
-          body="Six capabilities, one approach: start with the business problem, then pick the simplest system that solves it."
-        />
-
-        <div className="mt-10 grid lg:mt-14 gap-4 md:grid-cols-2 lg:grid-cols-12 lg:gap-5">
-          {cards.map((c, i) => (
-            <Reveal key={c.n} delay={(i % 3) * 0.07} className={`flex ${c.span}`}>
-              <SpotlightCard as="article" className="group flex w-full flex-col p-6 sm:p-7">
-                <div
-                  aria-hidden
-                  className="pointer-events-none absolute -right-20 -top-24 -z-10 size-72 rounded-full blur-2xl transition-opacity duration-500 group-hover:opacity-100"
-                  style={{ background: `radial-gradient(closest-side, ${c.glow}, transparent)`, opacity: 0.8 }}
-                />
-                <div className="flex items-center justify-between">
-                  <p className="font-mono text-xs text-cyan">{c.n}</p>
-                  <span className="rounded-full border border-line px-3 py-1 text-[0.68rem] uppercase tracking-[0.14em] text-muted transition-colors group-hover:border-white/20 group-hover:text-ink">
-                    {c.tag}
-                  </span>
-                </div>
-                <h3 className="display mt-6 text-[1.65rem] leading-tight text-ink sm:text-[1.9rem]">{c.title}</h3>
-                <p className="mt-3 max-w-md text-[0.95rem] leading-relaxed text-muted">{c.body}</p>
-                <div className="mt-auto pt-7">
-                  <div
-                    className={
-                      c.framed
-                        ? "rounded-2xl border border-line bg-black/30 p-4 transition-colors duration-300 group-hover:border-white/15 group-hover:bg-black/40 sm:p-5"
-                        : ""
-                    }
-                  >
-                    {c.visual}
-                  </div>
-                </div>
-              </SpotlightCard>
-            </Reveal>
-          ))}
+        <div className="mx-auto max-w-3xl text-center">
+          <Reveal>
+            <Tag>Services</Tag>
+          </Reveal>
+          <Reveal delay={0.08}>
+            <h2 className="display mt-6 text-[clamp(2.1rem,4.4vw,3.75rem)] leading-[1.06] text-balance text-ink">
+              Intelligent Solutions for Modern Business
+            </h2>
+          </Reveal>
+          <Reveal delay={0.16}>
+            <p className="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-muted sm:text-xl">
+              We design AI-powered systems that reduce repetitive work, connect your operations and help your business scale with less friction.
+            </p>
+          </Reveal>
         </div>
+
+        <ul className="mt-12 grid gap-4 [--bento-gap:28px] md:grid-cols-2 lg:mt-16 lg:grid-cols-12 lg:gap-5">
+          {services.map(({ id, t, d, tags, Art, span, h, artH, featured }) => (
+            <li key={id} className={`${span} flex`}>
+              <Reveal className="flex w-full">
+                <article
+                  className={`group relative flex w-full flex-col overflow-hidden rounded-[22px] border border-line bg-surface-2 transition-[transform,border-color,box-shadow] duration-500 ease-out hover:-translate-y-1 hover:border-violet/45 hover:shadow-[0_0_0_1px_rgba(255,48,37,0.18),0_28px_70px_-30px_rgba(255,48,37,0.5)] focus-within:border-violet/45 ${h}`}
+                >
+                  <div className={`relative flex-1 overflow-hidden border-b border-white/[0.07] ${artH}`}>
+                    <div className="absolute inset-0 origin-center transition-transform duration-700 ease-out group-hover:scale-[1.035]">
+                      <Art />
+                    </div>
+                    <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/25 to-transparent" />
+                  </div>
+
+                  <div className="px-5 pb-5 pt-[var(--bento-gap)] sm:px-7 sm:pb-7 lg:px-8 lg:pb-8">
+                    <h3 className={`display text-ink ${featured ? "text-[clamp(1.8rem,2.7vw,2.5rem)]" : "text-[clamp(1.5rem,2.1vw,2rem)]"}`}>{t}</h3>
+                    <p className="mt-3 max-w-lg text-[calc(0.95rem_+_2px)] leading-relaxed text-muted sm:text-lg">{d}</p>
+                    <ul className="mt-5 flex flex-wrap gap-2">
+                      {tags.map((x) => (
+                        <li key={x} className="rounded-md border border-line-strong bg-white/[0.03] px-3 py-1.5 text-xs text-ink/85 sm:text-[0.8rem]">
+                          {x}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </article>
+              </Reveal>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

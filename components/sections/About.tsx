@@ -1,70 +1,56 @@
-import { SectionHeading } from "@/components/ui/SectionHeading";
+import { Bot, Workflow, Database, AudioLines, Route, Cpu, Plug, ChartNoAxesCombined } from "lucide-react";
 import { Reveal } from "@/components/ui/Reveal";
+import { Tag } from "@/components/ui/Tag";
 
-const principles = [
-  { t: "Systems, not scripts", d: "We design workflows with clear logic, logs and owners, so they keep working after the launch call." },
-  { t: "Humans stay in control", d: "AI drafts and decides within limits you set. Anything uncertain or sensitive goes to a person." },
-  { t: "Built to be maintained", d: "Documented, observable and handed over properly, with ongoing support if you want it." },
+const capabilities = [
+  { icon: Bot, label: "AI Agents" },
+  { icon: Workflow, label: "Workflow Automation" },
+  { icon: Database, label: "CRM Systems" },
+  { icon: AudioLines, label: "Voice AI" },
+  { icon: Route, label: "Intelligent Routing" },
+  { icon: Cpu, label: "Data Processing" },
+  { icon: Plug, label: "AI Integrations" },
+  { icon: ChartNoAxesCombined, label: "Business Intelligence" },
 ];
-
-function Orbits() {
-  return (
-    <div className="relative mx-auto aspect-square w-full max-w-[520px]" aria-hidden>
-      <div className="absolute inset-[8%] rounded-full border border-line" />
-      <div className="absolute inset-[22%] rounded-full border border-line" />
-      <div className="absolute inset-[36%] rounded-full border border-line-strong" />
-
-      {/* rotating rings with nodes */}
-      <div className="absolute inset-[8%] motion-safe:animate-[spin-slow_60s_linear_infinite]">
-        <span className="absolute left-1/2 top-0 size-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-cyan shadow-[0_0_20px_4px_rgba(34,211,238,0.5)]" />
-        <span className="absolute bottom-[14%] left-[7%] size-2 rounded-full bg-white/50" />
-      </div>
-      <div className="absolute inset-[22%] motion-safe:animate-[spin-rev_42s_linear_infinite]">
-        <span className="absolute right-0 top-1/2 size-2.5 -translate-y-1/2 translate-x-1/2 rounded-full bg-violet shadow-[0_0_18px_3px_rgba(168,85,247,0.55)]" />
-        <span className="absolute left-[10%] top-[18%] size-1.5 rounded-full bg-white/40" />
-      </div>
-      <div className="absolute inset-[36%] motion-safe:animate-[spin-slow_28s_linear_infinite]">
-        <span className="absolute bottom-0 left-1/2 size-2 -translate-x-1/2 translate-y-1/2 rounded-full bg-violet-soft" />
-      </div>
-
-      {/* core */}
-      <div className="absolute inset-[43%] rounded-full bg-gradient-to-br from-violet/40 to-cyan/30 blur-[2px]" />
-      <div className="absolute inset-[46.5%] rounded-full bg-ink" />
-      <div className="absolute inset-0 -z-10 bg-[radial-gradient(closest-side,rgba(168,85,247,0.18),transparent)]" />
-    </div>
-  );
-}
 
 export function About() {
   return (
-    <section id="about" className="section-y relative overflow-hidden">
+    <section id="about" className="section-y relative">
       <div className="container-x">
-        <div className="grid items-center gap-16 lg:grid-cols-2 lg:gap-12">
-          <div>
-            <SectionHeading
-              index="07"
-              label="About"
-              title={
-                <>
-                  We don&rsquo;t just automate tasks. <span className="text-muted">We rethink how work gets done.</span>
-                </>
-              }
-              body="NEXORA AI is an automation studio for service-led businesses and growing teams. We start with how your people actually work, then build the smallest intelligent system that gives them time back."
-            />
-            <ul className="mt-12 flex flex-col divide-y divide-line border-y border-line">
-              {principles.map((p, i) => (
-                <Reveal key={p.t} delay={i * 0.08}>
-                  <li className="grid gap-1 py-5 sm:grid-cols-[13rem_1fr] sm:gap-6">
-                    <h3 className="display text-lg text-ink">{p.t}</h3>
-                    <p className="text-sm leading-relaxed text-muted">{p.d}</p>
-                  </li>
-                </Reveal>
-              ))}
-            </ul>
-          </div>
-          <Reveal delay={0.1}>
-            <Orbits />
+        <div className="grid gap-8 lg:grid-cols-2 lg:gap-16">
+          <Reveal>
+            <Tag>About</Tag>
           </Reveal>
+          <Reveal delay={0.1}>
+            <p className="text-pretty text-[clamp(calc(1.35rem_+_2px),calc(2.1vw_+_2px),calc(1.95rem_+_2px))] font-medium leading-[1.3] tracking-[-0.02em] text-ink">
+              NEXORA AI is an AI automation and digital solutions studio focused on helping modern businesses work smarter,
+              faster, and more efficiently.{" "}
+              <span className="text-muted">
+                We design and build intelligent systems that automate workflows, connect advanced AI tools, and streamline
+                complex business operations.
+              </span>
+            </p>
+          </Reveal>
+        </div>
+
+        <div className="relative mt-14 lg:mt-20">
+          {/* controlled red light behind the right half of the grid */}
+          <div
+            aria-hidden
+            className="pointer-events-none absolute -bottom-10 right-[12%] -z-10 h-[75%] w-[44%] bg-[radial-gradient(closest-side,rgba(255,48,37,0.62),rgba(169,22,19,0.24)_60%,transparent)] blur-2xl"
+          />
+          <ul className="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-5">
+            {capabilities.map((c, i) => (
+              <li key={c.label}>
+                <Reveal delay={(i % 4) * 0.06} className="h-full">
+                  <div className="group flex h-full min-h-36 flex-col items-center justify-center gap-4 rounded-2xl border border-line bg-surface-2/55 backdrop-blur-[2px] px-4 py-8 text-center transition-[border-color,transform] duration-300 hover:-translate-y-0.5 hover:border-violet/45 sm:min-h-44 lg:min-h-48">
+                    <c.icon className="size-9 text-ink transition-colors duration-300 group-hover:text-violet sm:size-10" strokeWidth={1.5} aria-hidden />
+                    <span className="text-[0.95rem] font-semibold tracking-[-0.01em] text-ink sm:text-lg">{c.label}</span>
+                  </div>
+                </Reveal>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>

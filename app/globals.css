@@ -1,25 +1,26 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-bg: #09090f;
-  --color-surface: #11111b;
-  --color-surface-2: #161624;
-  --color-violet: #a855f7;
-  --color-violet-soft: #c084fc;
-  --color-cyan: #22d3ee;
-  --color-ink: #f8fafc;
-  --color-muted: #9ca3af;
-  --color-line: rgba(255, 255, 255, 0.08);
-  --color-line-strong: rgba(255, 255, 255, 0.16);
+  --color-bg: #050505;
+  --color-surface: #0D0D0D;
+  --color-surface-2: #141416;
+  --color-deep: #A91613;
+  --color-violet: #FF3025;
+  --color-violet-soft: #FF6B5E;
+  --color-cyan: #FF6A5A;
+  --color-ink: #FFFFFF;
+  --color-muted: #A3A3A3;
+  --color-line: #27272A;
+  --color-line-strong: #3A3A40;
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-space), var(--font-inter), ui-sans-serif, sans-serif;
+  --font-display: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 6.5rem;
-  background: #09090f;
+  background: #050505;
   -webkit-text-size-adjust: 100%;
 }
 
@@ -33,7 +34,7 @@ body {
 }
 
 ::selection {
-  background: rgba(168, 85, 247, 0.4);
+  background: rgba(255,48,37, 0.4);
   color: #fff;
 }
 
@@ -44,31 +45,28 @@ body {
 }
 
 /* ---------- Layout helpers ---------- */
-/* One gutter scale for every section, the nav and the footer.
-   <768: 20-24px · 768-1023: 32-40px · 1024-1439: 48-80px · >=1440: 110px (content ~1220px at 1440). */
+/* One gutter scale for every section, the nav, hero and footer.
+   <768: 24px · 768-1023: 40px · 1024-1439: 80px · >=1440: 180px (content 1080px at 1440, no max-width cap). */
 :root {
-  --gutter: clamp(1.25rem, 0.9rem + 1.6vw, 1.5rem);
-  --content-max: 1240px;
+  --gutter: 24px;
 }
 @media (min-width: 768px) {
   :root {
-    --gutter: clamp(2rem, 2rem + (100vw - 768px) * 0.0313, 2.5rem);
+    --gutter: 40px;
   }
 }
 @media (min-width: 1024px) {
   :root {
-    --gutter: clamp(3rem, 3rem + (100vw - 1024px) * 0.0771, 5rem);
+    --gutter: 80px;
   }
 }
 @media (min-width: 1440px) {
   :root {
-    --gutter: 6.875rem;
+    --gutter: 180px;
   }
 }
 .container-x {
   width: 100%;
-  max-width: calc(var(--content-max) + 2 * var(--gutter));
-  margin-inline: auto;
   padding-inline: var(--gutter);
 }
 
@@ -82,7 +80,7 @@ body {
 }
 @media (min-width: 1024px) {
   .section-y {
-    padding-block: 6.5rem;
+    padding-block: 7rem;
   }
 }
 
@@ -97,18 +95,14 @@ body {
 }
 
 .panel {
-  background: linear-gradient(180deg, rgba(23, 23, 36, 0.92), rgba(17, 17, 27, 0.92));
+  background: linear-gradient(180deg, rgba(18,18,18, 0.92), rgba(13,13,13, 0.92));
   border: 1px solid var(--color-line);
   border-radius: 1.25rem;
   box-shadow: 0 1px 0 rgba(255, 255, 255, 0.05) inset, 0 40px 80px -40px rgba(0, 0, 0, 0.8);
 }
 
 .text-grad {
-  background: linear-gradient(100deg, #d8b4fe 0%, #a855f7 38%, #22d3ee 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  -webkit-text-fill-color: transparent;
+  color: var(--color-violet);
 }
 
 .eyebrow {
@@ -121,11 +115,13 @@ body {
   font-weight: 500;
 }
 
-.display {
-  font-family: var(--font-display);
-  letter-spacing: -0.035em;
-  line-height: 1.02;
-  font-weight: 600;
+@layer components {
+  .display {
+    font-family: var(--font-display);
+    letter-spacing: -0.04em;
+    line-height: 1.04;
+    font-weight: 600;
+  }
 }
 
 .grid-lines {
@@ -142,7 +138,7 @@ body {
   isolation: isolate;
   overflow: hidden;
   border-radius: 1.5rem;
-  background: linear-gradient(180deg, rgba(22, 22, 36, 0.9), rgba(14, 14, 23, 0.95));
+  background: linear-gradient(180deg, rgba(18,18,18, 0.9), rgba(10,10,10, 0.95));
   border: 1px solid var(--color-line);
   transition: border-color 0.25s ease, transform 0.25s var(--ease-out-expo);
 }
@@ -153,7 +149,7 @@ body {
   z-index: -1;
   opacity: 0;
   transition: opacity 0.3s ease;
-  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), rgba(168, 85, 247, 0.16), transparent 60%);
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), rgba(255,48,37, 0.16), transparent 60%);
 }
 .spot:hover,
 .spot:focus-within {
@@ -228,8 +224,8 @@ body {
   }
   3%,
   18% {
-    background: rgba(34, 211, 238, 0.07);
-    border-color: rgba(34, 211, 238, 0.25);
+    background: rgba(255,106,90, 0.07);
+    border-color: rgba(255,106,90, 0.25);
   }
   22%,
   100% {
@@ -253,10 +249,10 @@ body {
 }
 @keyframes pulse-ring {
   0% {
-    box-shadow: 0 0 0 0 rgba(34, 211, 238, 0.45);
+    box-shadow: 0 0 0 0 rgba(255,106,90, 0.45);
   }
   100% {
-    box-shadow: 0 0 0 10px rgba(34, 211, 238, 0);
+    box-shadow: 0 0 0 10px rgba(255,106,90, 0);
   }
 }
 
@@ -270,12 +266,12 @@ body {
   animation: pulse-ring 1.6s ease-out infinite;
 }
 .dash-flow-x {
-  background-image: repeating-linear-gradient(90deg, rgba(168, 85, 247, 0.9) 0 6px, transparent 6px 12px);
+  background-image: repeating-linear-gradient(90deg, rgba(255,48,37, 0.9) 0 6px, transparent 6px 12px);
   background-size: 24px 100%;
   animation: flow-bg 0.9s linear infinite;
 }
 .dash-flow-y {
-  background-image: repeating-linear-gradient(180deg, rgba(168, 85, 247, 0.9) 0 6px, transparent 6px 12px);
+  background-image: repeating-linear-gradient(180deg, rgba(255,48,37, 0.9) 0 6px, transparent 6px 12px);
   background-size: 100% 24px;
   animation: flow-bg-y 0.9s linear infinite;
 }
@@ -322,7 +318,7 @@ body::after {
   position: absolute;
   inset: 0 0 auto 0;
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.12) 30%, rgba(168, 85, 247, 0.3) 50%, rgba(255, 255, 255, 0.12) 70%, transparent);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.12) 30%, rgba(255,48,37, 0.3) 50%, rgba(255, 255, 255, 0.12) 70%, transparent);
 }
 
 @keyframes marquee {
@@ -347,4 +343,29 @@ input[type="range"] {
   .spot:hover {
     transform: none;
   }
+}
+
+/* Hero composition (desktop): wordmark sits ~110px below the 72px nav, character head overlaps its lower half. */
+@media (min-width: 1024px) {
+  .hero-comp {
+    --wm-top: 11rem;
+    --wm-inset: calc(var(--gutter) * 0.55);
+    --wm-h: calc((100vw - 2 * var(--wm-inset)) * 0.17);
+    --char-top: calc(var(--wm-top) + var(--wm-h) * 0.42);
+    height: clamp(820px, calc(100svh + 100px), 1100px);
+  }
+}
+
+/* Gentle vertical float for small floating UI chips (art only, off under reduced motion). */
+@keyframes float-y {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3%);
+  }
+}
+.anim-float {
+  animation: float-y 5s ease-in-out infinite;
 }

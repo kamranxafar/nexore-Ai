@@ -1,7 +1,18 @@
-# NEXORA AI — Landing Page
+# NEXORA AI — Cinematic Landing Page
 
-Frontend-only, statically rendered single-page site. Next.js (App Router) · React · TypeScript · Tailwind CSS v4 · Motion for React · Lucide.
-No backend, database, API keys or environment variables.
+Premium single-page landing site for NEXORA AI, an AI automation agency for US startups and founders.
+Black / red / white cinematic design. Frontend only: Next.js (App Router), React, TypeScript, Tailwind CSS v4,
+Motion for React, Lucide. No backend, database, auth, APIs or environment variables. Vercel-ready.
+
+> **Working on this from a new machine or a new AI session?** Read [`docs/PROJECT_CONTEXT.md`](docs/PROJECT_CONTEXT.md) first.
+> It holds the rules, design system, decisions and open items, so everyone starts on the same page.
+
+## Branches
+
+| Branch | What it is |
+| --- | --- |
+| `main` | Active **Cinematic** version (black/red/white). This is the site to deploy. |
+| `original-version-backup` | Frozen **Original** version (purple/cyan). Preserved as-is; do not modify. |
 
 ## Run locally
 
@@ -12,36 +23,28 @@ npm run build    # production build (fully static)
 npm start
 ```
 
-## Before you deploy — edit `lib/site.ts`
+## Work on both versions side by side (git worktrees)
 
-- `contactEmail`: every "Book a Strategy Call" email CTA opens a `mailto:` to this address (placeholder: `hello@your-domain.com`).
-- `url`: your public domain, used for metadata only (canonical, Open Graph, sitemap, robots). On Vercel it resolves to the production domain automatically; set the fallback to your custom domain once you have one.
+```bash
+git clone https://github.com/kamranxafar/nexore-Ai.git nexora-ai-cinematic
+cd nexora-ai-cinematic                      # main = Cinematic
+git worktree add ../nexora-ai-original original-version-backup
+cd ../nexora-ai-original && npm install && npm run dev -- -p 3000
+cd ../nexora-ai-cinematic && npm install && npm run dev -- -p 3001
+```
 
-Also replace the example client marks in `components/sections/Trust.tsx` with real clients (or remove that strip), and add real phone, address and social links to `components/sections/Footer.tsx` if you want them shown.
+## Before you deploy
 
-## Deploy to Vercel
-
-1. Push this folder to a GitHub/GitLab/Bitbucket repository.
-2. In Vercel choose **Add New → Project**, import the repository.
-3. Framework preset is detected as **Next.js**; leave the defaults (build `npm run build`). No environment variables needed.
-4. Click **Deploy**. Add your custom domain under Project → Settings → Domains.
-
-(CLI alternative: `npx vercel` then `npx vercel --prod`.)
+Edit `lib/site.ts`: `contactEmail` (placeholder `hello@your-domain.com`), optional `bookingUrl`, optional `socials`, and the
+fallback `url`. On Vercel: import the repo, framework preset Next.js, defaults, no env vars.
 
 ## Structure
 
 ```
-app/            layout (fonts, SEO metadata), page composition, globals.css (design tokens),
-                icon.png, opengraph-image.png, twitter-image.png, robots.ts, sitemap.ts
-components/ui/  Logo, Button, Reveal, SectionHeading, SpotlightCard
-components/sections/  Nav, Hero, Trust, ProblemSolution, Services, WorkflowDemo,
-                      Industries, Process, Results, About, FAQ, FinalCTA, Footer
-lib/            site config, FAQ content
-public/brand/   official logo (unmodified)
+app/                  layout (Inter font, SEO), page composition, globals.css (tokens, gutters), icons, robots, sitemap
+components/sections/  Nav, Hero, About, HowItWorks, Services (+BentoArt), Integrations, WorkflowDemo, FAQ, FinalCTA, Footer
+components/ui/        Button, Reveal, SectionHeading, Tag, Wordmark
+lib/                  site config (site.ts), FAQ content (faqs.ts)
+public/hero/          hero character cutout (nexora-character-v2.webp)
+docs/                 PROJECT_CONTEXT.md — full project context and decision log
 ```
-
-## Content notes
-
-- The official logo file is used as supplied (cropped with CSS only).
-- Trust marks, demo leads, charts and results are clearly labelled illustrative/sample data.
-- The workflow demo is a front-end simulation; nothing is sent anywhere.

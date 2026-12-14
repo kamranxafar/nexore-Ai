@@ -205,17 +205,13 @@ export function WorkflowDemo() {
 
   return (
     <section id="demo" className="section-y relative">
-      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-1/3 -z-10 h-[60%] bg-[radial-gradient(50%_50%_at_50%_50%,rgba(168,85,247,0.09),transparent)]" />
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-1/3 -z-10 h-[60%] bg-[radial-gradient(50%_50%_at_50%_50%,rgba(255,48,37,0.09),transparent)]" />
       <div className="container-x">
         <SectionHeading
           index="03"
-          label="Workflow lab"
-          title={
-            <>
-              See your workflow <span className="text-grad">think for itself.</span>
-            </>
-          }
-          body="A working simulation of a lead-to-meeting workflow. Run it, then try the uncertain lead to see where a human steps in. Everything here is front-end only and uses sample data."
+          label="Workflow Lab"
+          title="See Your Workflow in Action."
+          body="Explore how an intelligent automation system can move information from one step to the next. A front-end demonstration with sample data, not a live connected system."
         />
 
         <Reveal delay={0.1} className="mt-10 lg:mt-14">
@@ -227,7 +223,7 @@ export function WorkflowDemo() {
                   type="button"
                   onClick={primary}
                   disabled={status === "review"}
-                  className="group inline-flex min-h-11 items-center gap-2.5 rounded-full bg-ink px-5 text-[0.95rem] font-medium text-bg shadow-[0_12px_30px_-12px_rgba(168,85,247,0.6)] transition hover:bg-white disabled:cursor-not-allowed disabled:opacity-50"
+                  className="group inline-flex min-h-11 items-center gap-2.5 rounded-full bg-ink px-5 text-[0.95rem] font-medium text-bg shadow-[0_12px_30px_-12px_rgba(255,48,37,0.6)] transition hover:bg-white disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   <PrimaryIcon className="size-4" aria-hidden />
                   {label}
@@ -263,7 +259,7 @@ export function WorkflowDemo() {
                   ))}
                 </div>
               </div>
-              <div className="flex items-center gap-3 text-xs text-muted">
+              <div className="flex items-center gap-3 text-sm text-muted">
                 <span className="rounded-full border border-line px-3 py-1.5">Illustrative demo · no real data or backend</span>
                 <span className="hidden xl:inline">
                   Keys: <kbd className="rounded border border-line px-1.5 font-mono">R</kbd> replay ·{" "}
@@ -297,7 +293,7 @@ export function WorkflowDemo() {
                         <div
                           className={`relative flex items-center gap-4 rounded-2xl border p-4 transition-all duration-500 lg:flex-col lg:items-start lg:gap-5 ${
                             s === "active"
-                              ? "-translate-y-0.5 border-cyan/70 bg-cyan/[0.08] shadow-[0_0_0_4px_rgba(34,211,238,0.08),0_18px_40px_-20px_rgba(34,211,238,0.5)]"
+                              ? "-translate-y-0.5 border-cyan/70 bg-cyan/[0.08] shadow-[0_0_0_4px_rgba(255,106,90,0.08),0_18px_40px_-20px_rgba(255,106,90,0.5)]"
                               : s === "review"
                                 ? "border-[#fbbf24]/60 bg-[#fbbf24]/[0.05]"
                                 : s === "complete"
@@ -320,7 +316,7 @@ export function WorkflowDemo() {
                           </span>
                           <span className="min-w-0 flex-1">
                             <span className="block text-[0.95rem] font-medium leading-tight text-ink">{n.label}</span>
-                            <span className="mt-1 block text-xs text-muted">{n.sub}</span>
+                            <span className="mt-1 block text-sm text-muted">{n.sub}</span>
                             <span
                               className={`mt-2.5 inline-block rounded-full px-2 py-0.5 text-[0.66rem] uppercase tracking-wider ${
                                 s === "active"
@@ -353,7 +349,7 @@ export function WorkflowDemo() {
 
                         {/* human review branch */}
                         {i === 1 && scenario === "review" && (
-                          <div className="mt-3 flex items-center gap-2 rounded-xl border border-dashed border-line-strong px-3 py-2 text-[0.72rem] text-muted">
+                          <div className="mt-3 flex items-center gap-2 rounded-xl border border-dashed border-line-strong px-3 py-2 text-[calc(0.72rem_+_2px)] text-muted">
                             <ShieldCheck
                               className={`size-4 shrink-0 ${status === "review" ? "text-[#fbbf24]" : approved ? "text-violet-soft" : "text-muted"}`}
                               aria-hidden
@@ -390,7 +386,7 @@ export function WorkflowDemo() {
                     exit={{ opacity: 0, y: 8 }}
                     className="mt-8 flex flex-col gap-4 rounded-2xl border border-cyan/30 bg-cyan/[0.05] p-5 sm:flex-row sm:items-center sm:justify-between"
                   >
-                    <p className="flex items-center gap-3 text-sm text-ink">
+                    <p className="flex items-center gap-3 text-base text-ink">
                       <span className="grid size-8 place-items-center rounded-full bg-cyan/15 text-cyan">
                         <Check className="size-4" aria-hidden />
                       </span>
@@ -418,11 +414,11 @@ export function WorkflowDemo() {
                     className="mt-8 flex flex-col gap-4 rounded-2xl border border-[#fbbf24]/40 bg-[#fbbf24]/[0.05] p-5 sm:flex-row sm:items-center sm:justify-between"
                   >
                     <div>
-                      <p className="flex items-center gap-2 text-sm font-medium text-ink">
+                      <p className="flex items-center gap-2 text-base font-medium text-ink">
                         <ShieldCheck className="size-4 text-[#fbbf24]" aria-hidden />
                         Human review required
                       </p>
-                      <p className="mt-1 text-sm text-muted">
+                      <p className="mt-1 text-base text-muted">
                         The AI isn&rsquo;t confident about this lead. You decide what happens next.
                       </p>
                     </div>
@@ -455,7 +451,7 @@ export function WorkflowDemo() {
                   role="log"
                   aria-live="polite"
                   aria-label="Workflow activity"
-                  className="flex min-h-[190px] flex-col gap-2 font-mono text-[0.78rem]"
+                  className="flex min-h-[190px] flex-col gap-2 font-mono text-[calc(0.78rem_+_2px)]"
                 >
                   {log.length === 0 && (
                     <p className="text-muted">Press “Run Demo” to start. Events appear here as each step completes.</p>
@@ -478,7 +474,7 @@ export function WorkflowDemo() {
               </div>
               <div className="border-t border-line p-4 sm:p-6 lg:border-l lg:border-t-0">
                 <p className="eyebrow mb-4 !text-[0.66rem]">CRM record · sample</p>
-                <dl className="flex flex-col divide-y divide-line rounded-xl border border-line text-sm">
+                <dl className="flex flex-col divide-y divide-line rounded-xl border border-line text-base">
                   {record.map((r) => (
                     <div key={r.k} className="flex items-center justify-between gap-4 px-4 py-2.5">
                       <dt className="text-muted">{r.k}</dt>
@@ -488,7 +484,7 @@ export function WorkflowDemo() {
                     </div>
                   ))}
                 </dl>
-                <p className="mt-4 text-xs leading-relaxed text-muted">
+                <p className="mt-4 text-sm leading-relaxed text-muted">
                   {status === "done"
                     ? "Workflow complete. In a live build, each step writes to your actual tools."
                     : status === "escalated"

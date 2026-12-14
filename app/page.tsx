@@ -1,12 +1,9 @@
 import { Nav } from "@/components/sections/Nav";
 import { Hero } from "@/components/sections/Hero";
-import { Trust } from "@/components/sections/Trust";
-import { ProblemSolution } from "@/components/sections/ProblemSolution";
+import { HowItWorks } from "@/components/sections/HowItWorks";
+import { Integrations } from "@/components/sections/Integrations";
 import { Services } from "@/components/sections/Services";
 import { WorkflowDemo } from "@/components/sections/WorkflowDemo";
-import { Industries } from "@/components/sections/Industries";
-import { Process } from "@/components/sections/Process";
-import { Results } from "@/components/sections/Results";
 import { About } from "@/components/sections/About";
 import { FAQ } from "@/components/sections/FAQ";
 import { faqs } from "@/lib/faqs";
@@ -44,14 +41,11 @@ export default function Home() {
       <Nav />
       <main id="main">
         <Hero />
-        <Trust />
-        <ProblemSolution />
-        <Services />
-        <WorkflowDemo />
-        <Industries />
-        <Process />
-        <Results />
         <About />
+        <HowItWorks />
+        <Services />
+        <Integrations />
+        <WorkflowDemo />
         <FAQ />
         <FinalCTA />
       </main>
