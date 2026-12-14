@@ -1,0 +1,350 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-bg: #09090f;
+  --color-surface: #11111b;
+  --color-surface-2: #161624;
+  --color-violet: #a855f7;
+  --color-violet-soft: #c084fc;
+  --color-cyan: #22d3ee;
+  --color-ink: #f8fafc;
+  --color-muted: #9ca3af;
+  --color-line: rgba(255, 255, 255, 0.08);
+  --color-line-strong: rgba(255, 255, 255, 0.16);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-space), var(--font-inter), ui-sans-serif, sans-serif;
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 6.5rem;
+  background: #09090f;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: rgba(168, 85, 247, 0.4);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-cyan);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* ---------- Layout helpers ---------- */
+/* One gutter scale for every section, the nav and the footer.
+   <768: 20-24px · 768-1023: 32-40px · 1024-1439: 48-80px · >=1440: 110px (content ~1220px at 1440). */
+:root {
+  --gutter: clamp(1.25rem, 0.9rem + 1.6vw, 1.5rem);
+  --content-max: 1240px;
+}
+@media (min-width: 768px) {
+  :root {
+    --gutter: clamp(2rem, 2rem + (100vw - 768px) * 0.0313, 2.5rem);
+  }
+}
+@media (min-width: 1024px) {
+  :root {
+    --gutter: clamp(3rem, 3rem + (100vw - 1024px) * 0.0771, 5rem);
+  }
+}
+@media (min-width: 1440px) {
+  :root {
+    --gutter: 6.875rem;
+  }
+}
+.container-x {
+  width: 100%;
+  max-width: calc(var(--content-max) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.section-y {
+  padding-block: 4.5rem;
+}
+@media (min-width: 768px) {
+  .section-y {
+    padding-block: 5.5rem;
+  }
+}
+@media (min-width: 1024px) {
+  .section-y {
+    padding-block: 6.5rem;
+  }
+}
+
+/* ---------- Surfaces ---------- */
+@layer components {
+  .glass {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.02));
+    border: 1px solid var(--color-line);
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+  }
+}
+
+.panel {
+  background: linear-gradient(180deg, rgba(23, 23, 36, 0.92), rgba(17, 17, 27, 0.92));
+  border: 1px solid var(--color-line);
+  border-radius: 1.25rem;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.05) inset, 0 40px 80px -40px rgba(0, 0, 0, 0.8);
+}
+
+.text-grad {
+  background: linear-gradient(100deg, #d8b4fe 0%, #a855f7 38%, #22d3ee 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+.eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  line-height: 1;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+  font-weight: 500;
+}
+
+.display {
+  font-family: var(--font-display);
+  letter-spacing: -0.035em;
+  line-height: 1.02;
+  font-weight: 600;
+}
+
+.grid-lines {
+  background-image: linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 64px 64px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 20%, transparent 75%);
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 20%, transparent 75%);
+}
+
+/* Spotlight card: pointer-follow border + glow */
+.spot {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 1.5rem;
+  background: linear-gradient(180deg, rgba(22, 22, 36, 0.9), rgba(14, 14, 23, 0.95));
+  border: 1px solid var(--color-line);
+  transition: border-color 0.25s ease, transform 0.25s var(--ease-out-expo);
+}
+.spot::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), rgba(168, 85, 247, 0.16), transparent 60%);
+}
+.spot:hover,
+.spot:focus-within {
+  border-color: rgba(255, 255, 255, 0.18);
+  transform: translateY(-3px);
+}
+.spot:hover::before,
+.spot:focus-within::before {
+  opacity: 1;
+}
+
+/* ---------- Keyframes ---------- */
+@keyframes drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(2%, 3%, 0) scale(1.06);
+  }
+}
+@keyframes flow {
+  to {
+    stroke-dashoffset: -32;
+  }
+}
+@keyframes flow-bg {
+  to {
+    background-position: 24px 0;
+  }
+}
+@keyframes flow-bg-y {
+  to {
+    background-position: 0 24px;
+  }
+}
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes spin-rev {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+@keyframes wave {
+  0%,
+  100% {
+    transform: scaleY(0.25);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+@keyframes dots {
+  0%,
+  80%,
+  100% {
+    opacity: 0.25;
+    transform: translateY(0);
+  }
+  40% {
+    opacity: 1;
+    transform: translateY(-2px);
+  }
+}
+@keyframes hl {
+  0% {
+    background: transparent;
+    border-color: transparent;
+  }
+  3%,
+  18% {
+    background: rgba(34, 211, 238, 0.07);
+    border-color: rgba(34, 211, 238, 0.25);
+  }
+  22%,
+  100% {
+    background: transparent;
+    border-color: transparent;
+  }
+}
+@keyframes cardmove {
+  0%,
+  12% {
+    transform: translateX(0);
+  }
+  38%,
+  62% {
+    transform: translateX(calc(100% + 0.5rem));
+  }
+  88%,
+  100% {
+    transform: translateX(0);
+  }
+}
+@keyframes pulse-ring {
+  0% {
+    box-shadow: 0 0 0 0 rgba(34, 211, 238, 0.45);
+  }
+  100% {
+    box-shadow: 0 0 0 10px rgba(34, 211, 238, 0);
+  }
+}
+
+.anim-drift {
+  animation: drift 22s ease-in-out infinite;
+}
+.anim-flow {
+  animation: flow 1.4s linear infinite;
+}
+.anim-ring {
+  animation: pulse-ring 1.6s ease-out infinite;
+}
+.dash-flow-x {
+  background-image: repeating-linear-gradient(90deg, rgba(168, 85, 247, 0.9) 0 6px, transparent 6px 12px);
+  background-size: 24px 100%;
+  animation: flow-bg 0.9s linear infinite;
+}
+.dash-flow-y {
+  background-image: repeating-linear-gradient(180deg, rgba(168, 85, 247, 0.9) 0 6px, transparent 6px 12px);
+  background-size: 100% 24px;
+  animation: flow-bg-y 0.9s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* Grids default to a single shrinkable column so content can never force horizontal overflow. */
+@layer base {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .grid > * {
+    min-width: 0;
+  }
+}
+
+/* Film grain: removes gradient banding and adds a cinematic tactility */
+@media (min-width: 768px) {
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  opacity: 0.045;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+}
+}
+
+.section-y::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.12) 30%, rgba(168, 85, 247, 0.3) 50%, rgba(255, 255, 255, 0.12) 70%, transparent);
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 48s linear infinite;
+}
+.marquee:hover {
+  animation-play-state: paused;
+}
+
+/* touch: horizontal drags on the compare slider must not be hijacked by page scroll */
+input[type="range"] {
+  touch-action: pan-y;
+}
+@media (hover: none) {
+  .spot:hover {
+    transform: none;
+  }
+}
